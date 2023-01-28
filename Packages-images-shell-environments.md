@@ -1,11 +1,11 @@
 # Packages
 
-For a list of Geonix maintained packages see [pkgs directory](pkgs/).
+For a list of Geonix maintained packages see [pkgs directory](../../tree/master/pkgs/).
 
 
 # Container images
 
-For a list of Geonix built container images see [imgs directory](imgs/).
+For a list of Geonix built container images see [imgs directory](../../tree/master/imgs/).
 
 _NOTE: PostgreSQL and Python container images are built for development or
 demonstration purposes. They are configured with very relaxed or no
