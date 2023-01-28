@@ -74,5 +74,17 @@ _NOTE: QGIS is currently available only for Linux._
 
 ## Create a new project from template
 
-TODO !!!
+Geonix provides templates for quick and easy start of geospatial projects on top
+of Geonix environment.
 
+Current list of templates:
+
+* [workspace](templates/workspace):
+  geospatial workspace containing CLI tool, applications and
+  PostgreSQL/PostGIS database
+
+* [python-web-app](templates/python-web-app):
+  example Python web application
+
+See README file in template directory for instructions how to initialize a new
+project from template and how to use it.
