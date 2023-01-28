@@ -1,0 +1,78 @@
+# Quickstart
+
+## Install and configure Nix
+
+* Install Nix on Linux, macOS or Windows
+```
+sh <(curl -L https://nixos.org/nix/install) --daemon
+```
+
+* Enable new Nix command interface and Nix Flakes (on Linux)
+```
+echo "experimental-features = nix-command flakes" | sudo tee -a /etc/nix/nix.conf
+```
+
+* Add current user to Nix trusted users group
+```
+echo "trusted-users = $USER" | sudo tee -a /etc/nix/nix.conf
+```
+
+* Restart Nix daemon
+
+on Linux
+```
+sudo systemctl restart nix-daemon.service
+```
+
+on macOS
+```
+sudo launchctl stop org.nixos.nix-daemon
+sudo launchctl start org.nixos.nix-daemon
+```
+
+_To uninstall Nix, see
+[Uninstall Nix](https://nixos.org/manual/nix/stable/installation/installing-binary.html#uninstalling) ._
+
+
+## Explore Geonix Flake content
+
+* Explore Flake content
+```
+nix flake show github:imincik/geonix
+```
+
+
+## Try running applications without installation
+
+* Launch latest stable QGIS version
+```
+nix run github:imincik/geonix#qgis
+```
+
+* Launch QGIS LTR version
+```
+nix run github:imincik/geonix#qgis-ltr
+```
+
+_NOTE: QGIS is currently available only for Linux._
+
+
+## Install applications permanently
+
+* Install latest stable QGIS version
+```
+nix profile install github:imincik/geonix#qgis
+```
+
+* Install QGIS LTR version
+```
+nix profile install github:imincik/geonix#qgis-ltr
+```
+
+_NOTE: QGIS is currently available only for Linux._
+
+
+## Create a new project from template
+
+TODO !!!
+
