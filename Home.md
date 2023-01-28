@@ -12,10 +12,6 @@
 * Container images output for your applications
 
 
-**WARNING: this project is safe to run for testing, but things are in active
-development. Incompatible changes without any notice can occur at any time !**
-
-
 ## Rationale and goals
 
 Geospatial software environment is a complex system of software packages, tools
