@@ -1,2 +1,3 @@
+- [Home](Home)
 - [Quickstart](Quickstart)
 - [Try more things](Try-more-things)
