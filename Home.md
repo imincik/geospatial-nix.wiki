@@ -4,12 +4,10 @@
 
 * Latest geospatial software packages for all Linux distributions, Mac and
   Windows WSL2
-* Easy custom re-builds with patches, builds from PRs or custom build
-  configurations
-* Developer friendly container images based on latest or customized software
-* Isolated and reproducible development environments per
-  product/project/branch/commit
-* Container images output for your applications
+* Isolated and reproducible environments per product/project/branch/commit
+* Easy geospatial packages customization (using patches, from PRs, custom build
+  configurations, ...)
+* Developer friendly container images for geospatial services
 
 
 ## Rationale and goals
@@ -34,8 +32,8 @@ conflicting software requirements and some of them depend on customized packages
 The primary goal of Geonix project is to bring cross-platform, consistent,
 declarative, reproducible and up-to-date geospatial environment for geospatial
 software developers, data analysts, scientists and end users which allows to
-build and run software in isolated environments as needed by particular use case
-without breaking other things.
+build and run software in isolated environments created as needed by particular
+use case without breaking other things.
 
 
 ## About Nix

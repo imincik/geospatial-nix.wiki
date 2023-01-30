@@ -7,7 +7,7 @@
 sh <(curl -L https://nixos.org/nix/install) --daemon
 ```
 
-* Enable new Nix command interface and Nix Flakes (on Linux)
+* Enable new Nix command interface and Nix Flakes
 ```
 echo "experimental-features = nix-command flakes" | sudo tee -a /etc/nix/nix.conf
 ```
@@ -77,14 +77,33 @@ _NOTE: QGIS is currently available only for Linux._
 Geonix provides templates for quick and easy start of geospatial projects on top
 of Geonix environment.
 
-Current list of templates:
+List of templates:
 
 * [workspace](templates/workspace):
-  geospatial workspace containing CLI tool, applications and
+  general purpose geospatial workspace containing CLI tools, applications and
   PostgreSQL/PostGIS database
 
 * [python-web-app](templates/python-web-app):
   example Python web application
 
-See README file in template directory for instructions how to initialize a new
-project from template and how to use it.
+A new project can be initialized in new or already existing Git-initialized
+directory using following command:
+
+```
+nix flake init --accept-flake-config --template github:imincik/geonix#<TEMPLATE>
+```
+
+* Initiate new project from `workspace` template
+```
+mkdir my-project
+cd my-project
+
+git init
+
+nix flake init --accept-flake-config --template github:imincik/geonix#workspace
+
+nix flake lock
+git add *
+```
+
+Usage instructions are provided by `README.md` file created by template.
