@@ -82,7 +82,7 @@ devShells = {
 nix develop
 ```
 
-* Enter local shell environment using name
+* Enter local shell environment using shell name
 ```
 nix develop .#<ENVIRONMENT-NAME>
 ```
