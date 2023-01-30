@@ -22,8 +22,48 @@ git add overrides.nix
 * Enable `overridesFile` parameter in `geonix.lib.getPackages` function in
   `flake.nix` file.
 
+Example of enabled `overridesFile` parameter in `flake.nix` file:
+
+```nix
+pkgs = geonix.lib.getPackages {
+  inherit system nixpkgs geonix;
+
+  pythonVersion = pythonVersion;
+  postgresqlVersion = postgresqlVersion;
+
+  # Run 'geonix override' command to get overrides.nix template file and
+  # enable following line to start customizing Geonix packages.
+
+  overridesFile = ./overrides.nix;
+};
+```
+
 * Edit `overrides.nix` file. Add changes to desired packages. Use examples on
   top of the file.
+
+Example GDAL customization using patch from custom repository fork:
+
+```nix
+  #####################################################################
+  ### GDAL
+  #####################################################################
+
+  gdal = (pkgs.gdal.overrideAttrs (old: {
+
+    # >>> CUSTOMIZE HERE
+
+     version = "1000.0.0";
+
+     patches = [
+       (nixpkgs.fetchpatch {
+         name = "test-patch.patch";
+         url = "https://github.com/imincik/gdal/commit/6f91f4f91beea38cd8085866310589f4bb34caac.patch";
+         hash = "sha256-NinvL2aMabkofX5D2RGR0cokj9rWGvcTjdC4v/Iehe8=";
+       })
+     ];
+
+  })).override { inherit geos libgeotiff libspatialite proj; };
+```
 
 * Run `nix flake check` to check for syntax errors.
 
