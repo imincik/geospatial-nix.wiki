@@ -34,7 +34,7 @@ pkgs = geonix.lib.getPackages {
   # Run 'geonix override' command to get overrides.nix template file and
   # enable following line to start customizing Geonix packages.
 
-  overridesFile = ./overrides.nix;
+  overridesFile = ./overrides.nix;  # <-- this line enabled
 };
 ```
 
