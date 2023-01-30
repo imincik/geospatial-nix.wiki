@@ -48,7 +48,7 @@ Function `utils.lib.filterPackages system` and condition
 `pkgs.nixpkgs.lib.optionals pkgs.nixpkgs.stdenv.isLinux` is used to ensure that
 images will be built only for Linux.
 
-```
+```nix
 packages = utils.lib.filterPackages system {
 
     # PostgreSQL/PostGIS container image
