@@ -49,10 +49,10 @@ environments.
 #### Examples
 Example of two shells configured in `flake.nix` file.
 
-`postgresql` shell is configured using Geonix `mkPostgresqlShell` function and
+1. `postgresql` shell is configured using Geonix `mkPostgresqlShell` function and
 will automatically start PostgreSQL 12 database.
 
-`cli` shell is manually configured and contains GDAL package.
+2. `cli` shell is manually configured and contains GDAL package.
 
 ```nix
 devShells = {
