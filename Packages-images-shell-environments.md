@@ -42,9 +42,14 @@ can contain shell hooks or can run services.
 Geonix `mkShell` functions are used to build out-of-box working shell
 environments.
 
-* **mkPostgresqlShell**: PostgreSQL/PostGIS database with extensions
-* **mkPsqlShell**: PostgreSQL CLI client tools
-* **mkPgAdminShell**: pgAdmin web interface for PostgreSQL
+* [mkPostgresqlShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-shell.nix):
+  PostgreSQL/PostGIS database with extensions
+
+* [mkPsqlShell](https://github.com/imincik/geonix/blob/master/lib/psql-shell.nix):
+  PostgreSQL CLI client tools
+
+* [mkPgAdminShell](https://github.com/imincik/geonix/blob/master/lib/pgadmin-shell.nix):
+  pgAdmin web interface for PostgreSQL
 
 #### Examples
 Example of two shells configured in `flake.nix` file.
