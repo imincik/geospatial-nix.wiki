@@ -101,3 +101,9 @@ fixing much more reliable and easier and can significantly lower the time needed
 for a new developer to pick up a new project or lower the time needed to get on
 speed when returning to the project after longer time period.
 
+
+_Huge credits belongs to all current and past
+[Nix](https://github.com/NixOS/nix/graphs/contributors),
+[Nixpkgs and NixOS](https://github.com/NixOS/nixpkgs/graphs/contributors) developers and
+maintainers. Thank you !_
+
