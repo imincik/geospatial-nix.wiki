@@ -5,9 +5,9 @@ For a list of Geonix maintained packages see [pkgs directory](../tree/master/pkg
 
 # Container images
 
-* geonix-base-image: general purpose Nix image
-* geonix-postgresql-image: PostgreSQL image
-* geonix-python-image: Python image
+* **geonix-base-image**: general purpose Nix image
+* **geonix-postgresql-image**: PostgreSQL image
+* **geonix-python-image**: Python image
 
 _NOTE: PostgreSQL and Python container images are built for development or
 demonstration purposes. They are configured with very relaxed or no
@@ -42,9 +42,9 @@ can contain shell hooks or can run services.
 Geonix `mkShell` functions are used to build out-of-box working shell
 environments.
 
-* mkPostgresqlShell: PostgreSQL/PostGIS database with extensions
-* mkPsqlShell: PostgreSQL CLI client tools
-* mkPgAdminShell: pgAdmin web interface for PostgreSQL
+* **mkPostgresqlShell**: PostgreSQL/PostGIS database with extensions
+* **mkPsqlShell**: PostgreSQL CLI client tools
+* **mkPgAdminShell**: pgAdmin web interface for PostgreSQL
 
 ### Commands
 
