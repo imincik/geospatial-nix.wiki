@@ -2,27 +2,53 @@
 
 ## Try CLI shell
 
-* Enter shell containing Python interpreter and basic geospatial CLI tools
+* Enter shell environment containing Python environment and basic geospatial CLI tools
 ```
 nix develop github:imincik/geonix#cli
 ```
 
-* Launch Python interpreter
+* Try Python environment
 ```
 [geonix] > python -c "import fiona; print(fiona.supported_drivers)"
 
 {'DXF': 'rw', 'CSV': 'raw', 'OpenFileGDB': 'r', 'ESRIJSON': 'r', ... }
 ```
 
-* Launch gdalinfo
+* Try GDAL
 ```
 [geonix] > gdalinfo --version
 
 GDAL 3.6.1, released 2022/12/14
 ```
 
+* Try PDAL
+```
+[geonix] > pdal --version
 
-TODO: add Try base Nix image
+pdal 2.5.0 (git-version: Release)
+```
+
+* Exit shell environment
+```
+exit
+```
+
+## Try Geonix base container image
+
+* Build container image
+```
+nix build github:imincik/geonix#geonix-base-image
+```
+
+* Load image to Docker
+```
+docker load < ./result
+```
+
+* Run basic container
+```
+docker run --rm -it geonix-base
+```
 
 ## Try Python container image
 
@@ -31,7 +57,7 @@ TODO: add Try base Nix image
 nix build github:imincik/geonix#geonix-python-image
 ```
 
-* Load built image to Docker
+* Load image to Docker
 ```
 docker load < ./result
 ```
@@ -48,7 +74,7 @@ docker run --rm -u "$(id -u):$(id -g)" geonix-python -c "import fiona; print(fio
 nix build github:imincik/geonix#geonix-postgresql-image
 ```
 
-* Load built image to Docker
+* Load image to Docker
 ```
 docker load < ./result
 ```
