@@ -46,6 +46,35 @@ environments.
 * **mkPsqlShell**: PostgreSQL CLI client tools
 * **mkPgAdminShell**: pgAdmin web interface for PostgreSQL
 
+#### Examples
+Example of two shells configured in `flake.nix` file.
+
+`postgresql` shell is configured using Geonix `mkPostgresqlShell` function and
+will automatically start PostgreSQL 12 database.
+
+`cli` shell is manually configured and contains GDAL package.
+
+```nix
+devShells = {
+
+  # PostgreSQL shell
+  postgresql = geonix.lib.mkPostgresqlShell {
+    inherit pkgs;
+    version = "postgresql_12";
+    initdbArgs = [ "--locale=C" "--encoding=UTF8" ];
+    extraPackages = [ pkgs.nixpkgs.postgresql_12.pkgs.pgrouting ];
+  };
+
+  # CLI shell
+  cli = pkgs.nixpkgs.mkShellNoCC {
+    packages = [
+      pkgs.geonix.gdal
+    ];
+  };
+
+};
+```
+
 ### Commands
 
 * Enter default local shell environment
