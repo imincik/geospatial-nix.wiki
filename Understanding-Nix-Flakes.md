@@ -22,7 +22,10 @@ B. outputs
   -- templates: list of templates provided by Flake
 ```
 
-### Simple Flake example
+### Flake example
+
+Following Flake example provides shell environment for Linux and Darwin (macOS)
+containing two packages. Inputs section contains some useful configuration.
 
 ```nix
 {
