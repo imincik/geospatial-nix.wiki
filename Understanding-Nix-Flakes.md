@@ -26,6 +26,7 @@ B. outputs
 
 ```nix
 {
+  ### Inputs
   description = "Simple flake";
 
   # Use binary packages pre-built by Geonix (Geonix binary cache)
@@ -43,7 +44,7 @@ B. outputs
   inputs.utils.url = "github:numtide/flake-utils";
 
 
-  # Outputs
+  ### Outputs
   outputs = { self, nixpkgs, geonix, utils }:
 
     # Provide outputs for linux and darwin systems
@@ -58,7 +59,7 @@ B. outputs
       in
       {
 
-        # Configure shell environments
+        # Shell environments
         devShells = {
 
           # Add default shell environment containing GDAL package from Geonix
