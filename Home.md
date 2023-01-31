@@ -1,10 +1,10 @@
 # Geonix - a cross-platform geospatial packages distribution and development environment
 
-## Features
+## Key features
 
 * Latest geospatial software packages for all Linux distributions, Mac and
   Windows WSL2
-* Isolated and reproducible environments per product/project/branch/commit
+* Isolated and reproducible environments for each product/project/branch/commit
 * Easy geospatial packages customization (using patches, from PRs, custom build
   configurations, ...)
 * Developer friendly container images for geospatial services
