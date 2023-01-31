@@ -1,6 +1,6 @@
 # Try more things
 
-## Try CLI shell
+## Try example CLI shell environment
 
 * Enter shell environment containing Python environment and basic geospatial CLI tools
 ```
