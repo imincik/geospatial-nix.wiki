@@ -1,13 +1,13 @@
 # Try more things
 
-## Try example CLI shell environment
+## Try CLI shell
 
 * Enter shell environment containing Python environment and basic geospatial CLI tools
 ```
 nix develop github:imincik/geonix#cli
 ```
 
-* Try example Python shell environment
+* Try Python environment
 ```
 [geonix] > python -c "import fiona; print(fiona.supported_drivers)"
 
