@@ -1,4 +1,4 @@
-# Geonix - a cross-platform geospatial packages distribution and development environment
+# Geonix - a cross-platform geospatial packages distribution and working environment
 
 ## Key features
 
