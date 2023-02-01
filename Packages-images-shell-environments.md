@@ -45,7 +45,7 @@ environments.
 * [mkPostgresqlShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-shell.nix):
   PostgreSQL/PostGIS database with extensions
 
-* [mkPsqlShell](https://github.com/imincik/geonix/blob/master/lib/psql-shell.nix):
+* [mkPostgresqlClientShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-client-shell.nix):
   PostgreSQL CLI client tools
 
 * [mkPgAdminShell](https://github.com/imincik/geonix/blob/master/lib/pgadmin-shell.nix):
