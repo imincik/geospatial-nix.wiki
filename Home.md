@@ -7,7 +7,8 @@
 * Isolated and reproducible environments for each product/project/branch/commit
 * Easy geospatial packages customization (using patches, from PRs, custom build
   configurations, ...)
-* Developer friendly container images for geospatial services
+* Developer friendly functions providing geospatial tools and services
+* Developer friendly container images providing geospatial services
 
 
 ## Rationale and goals
