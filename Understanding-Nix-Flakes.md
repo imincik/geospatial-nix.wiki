@@ -3,15 +3,27 @@
 ## Very basic Flake schema
 
 ```
-A. inputs
+A. Metadata
   |
-  -- configuration: list of enabled binary caches, bash prompt configuration, ...
-  |
-  -- inputs: list of Flake dependencies (nixpkgs, other Flakes)
+  -- description: Flake description
 ```
 
 ```
-B. outputs
+B. Configuration
+  |
+  -- nixConfig: Flake configuration
+        (list of enabled binary caches, bash prompt configuration, ...)
+```
+
+```
+C. Inputs
+  |
+  -- inputs:
+        list of Flake dependencies (geonix, nixpkgs, ...)
+```
+
+```
+D. outputs
   |
   -- packages: list of packages or container images provided by Flake
   |
@@ -29,22 +41,30 @@ containing two packages. Inputs section contains some useful configuration.
 
 ```nix
 {
-  ### Inputs
+  ### Metadata
   description = "Simple flake";
 
-  # Use binary packages pre-built by Geonix (Geonix binary cache)
-  nixConfig.extra-substituters = [ "https://geonix.cachix.org" ];
-  nixConfig.extra-trusted-public-keys = [ "geonix.cachix.org-1:iyhIXkDLYLXbMhL3X3qOLBtRF8HEyAbhPXjjPeYsCl0=" ];
 
-  # Set nice bash prompt
-  nixConfig.bash-prompt = "\\[\\033[1m\\][geonix]\\[\\033\[m\\]\\040\\w >\\040";
+  ### Configuration
+  nixConfig = {
+    # Use binary packages pre-built by Geonix (Geonix binary cache)
+    extra-substituters = [ "https://geonix.cachix.org" ];
+    extra-trusted-public-keys = [ "geonix.cachix.org-1:iyhIXkDLYLXbMhL3X3qOLBtRF8HEyAbhPXjjPeYsCl0=" ];
 
-  # Add Geonix and Nixpkgs as inputs
-  inputs.geonix.url = "github:imincik/geonix";
-  inputs.nixpkgs.follows = "geonix/nixpkgs";
+    # Set nice bash prompt
+    bash-prompt = "\\[\\033[1m\\][geonix]\\[\\033\[m\\]\\040\\w >\\040";
+  };
 
-  # Add input containing some useful functions
-  inputs.utils.url = "github:numtide/flake-utils";
+
+  ### Inputs
+  inputs = {
+    # Add Geonix and Nixpkgs as inputs
+    geonix.url = "github:imincik/geonix";
+    nixpkgs.follows = "geonix/nixpkgs";
+
+    # Add input containing some useful functions
+    utils.url = "github:numtide/flake-utils";
+  };
 
 
   ### Outputs
@@ -54,7 +74,7 @@ containing two packages. Inputs section contains some useful configuration.
     utils.lib.eachSystem [ "x86_64-linux" "x86_64-darwin" ] (system:
       let
 
-        # Get packages
+        # Get Nixpkgs and Geonix packages
         pkgs = geonix.lib.getPackages {
           inherit system nixpkgs geonix;
         };
