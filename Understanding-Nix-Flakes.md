@@ -18,8 +18,7 @@ B. Configuration
 ```
 C. Inputs
   |
-  -- inputs:
-        list of Flake dependencies (geonix, nixpkgs, ...)
+  -- inputs: list of Flake dependencies (geonix, nixpkgs, ...)
 ```
 
 ```
