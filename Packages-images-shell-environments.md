@@ -51,6 +51,9 @@ environments.
 * [mkPgAdminShell](https://github.com/imincik/geonix/blob/master/lib/pgadmin-shell.nix):
   pgAdmin web interface for PostgreSQL
 
+* [mkPythonDevShell](https://github.com/imincik/geonix/blob/master/lib/python-shell.nix):
+  Python development shell with Poetry package manager
+
 #### Examples
 Example of two shells configured in `flake.nix` file.
 
