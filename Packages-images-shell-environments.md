@@ -78,9 +78,8 @@ devShells = {
 
   # CLI shell
   cli = geonix.lib.mkDevShell {
-    packages = [
-      pkgs.geonix.gdal
-    ];
+    inherit pkgs;
+    packages = [ pkgs.geonix.gdal ];
   };
 
 };
