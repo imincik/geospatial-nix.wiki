@@ -42,6 +42,9 @@ can contain shell hooks or can run services.
 Geonix `mkShell` functions are used to build out-of-box working shell
 environments.
 
+* [mkDevShell](https://github.com/imincik/geonix/blob/master/lib/dev-shell.nix):
+  Basic development shell
+
 * [mkPostgresqlShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-shell.nix):
   PostgreSQL/PostGIS database with extensions
 
