@@ -42,22 +42,27 @@ can contain shell hooks or can run services.
 Geonix `mkShell` functions are used to build out-of-box working shell
 environments.
 
+#### Interactive shells
+
 * [mkDevShell](https://github.com/imincik/geonix/blob/master/lib/dev-shell.nix):
   Basic development shell
-
-* [mkPostgresqlShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-shell.nix):
-  PostgreSQL/PostGIS database with extensions
-
-* [mkPostgresqlClientShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-client-shell.nix):
-  PostgreSQL CLI client tools
-
-* [mkPgAdminShell](https://github.com/imincik/geonix/blob/master/lib/pgadmin-shell.nix):
-  pgAdmin web interface for PostgreSQL
 
 * [mkPythonDevShell](https://github.com/imincik/geonix/blob/master/lib/python-shell.nix):
   Python development shell with Poetry package manager
 
+* [mkPostgresqlClientShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-client-shell.nix):
+  PostgreSQL CLI client tools
+
+#### Service shells
+
+* [mkPostgresqlShell](https://github.com/imincik/geonix/blob/master/lib/postgresql-shell.nix):
+  PostgreSQL/PostGIS database with extensions
+
+* [mkPgAdminShell](https://github.com/imincik/geonix/blob/master/lib/pgadmin-shell.nix):
+  pgAdmin web interface for PostgreSQL
+
 #### Examples
+
 Example of two shells configured in `flake.nix` file.
 
 1. `postgresql` shell is created using `mkPostgresqlShell` function and
