@@ -79,12 +79,17 @@ of Geonix environment.
 
 List of templates:
 
+* [simple](templates/simple):
+  general purpose geospatial workspace with simplified configuration interface
+  containing CLI tools, applications and PostgreSQL/PostGIS database.
+  Start with this template.
+
 * [workspace](templates/workspace):
   general purpose geospatial workspace containing CLI tools, applications and
-  PostgreSQL/PostGIS database
+  PostgreSQL/PostGIS database.
 
 * [python-web-app](templates/python-web-app):
-  example Python web application
+  example Python web application.
 
 A new project can be initialized in new or already existing Git-initialized
 directory using following command:
