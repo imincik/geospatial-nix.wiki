@@ -120,6 +120,10 @@ GDAL 3.6.1, released 2022/12/14
 * **nix flake init** - create new Flake. If used with `--template`, Flake is
   created from template provided by other Flake.
 
+* **nix flake update** - update Flake inputs (update flake.lock).
+
+* **nix flake check** - check Flake for errors.
+
 * **nix develop** - enter selected development environment. This command
   also automatically builds all required packages.
 
