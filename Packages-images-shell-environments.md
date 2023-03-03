@@ -60,7 +60,8 @@ environments or run services.
 Example of two shells configured in `flake.nix` file.
 
 1. `postgresql` shell is created using `mkPostgresqlShell` function and
-will automatically start PostgreSQL 12 database.
+will automatically start PostgreSQL 12 database with PostGIS and pgRouting
+extensions installed.
 
 2. `cli` shell is created using `mkDevShell` function contains GDAL package.
 
