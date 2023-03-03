@@ -31,16 +31,10 @@ nix build .#<IMAGE-NAME>
 # Shell environments
 
 Geonix shell environments are providing working environments for projects. They
-can be configured completely by hand using standard Nix function (for example
-`mkShellNoCC`) or using pre-built Geonix mkShell functions.
-
-Shell environments can provide access to selected Geonix or Nixpkgs packages,
-can contain shell hooks or can run services.
+are built using Geonix `mkShell` functions and can provide interactive
+environments or run services.
 
 ### mkShell functions
-
-Geonix `mkShell` functions are used to build out-of-box working shell
-environments.
 
 #### Interactive shells
 
@@ -78,13 +72,13 @@ devShells = {
     inherit pkgs;
     version = "postgresql_12";
     initdbArgs = [ "--locale=C" "--encoding=UTF8" ];
-    extraPackages = [ pkgs.nixpkgs.postgresql_12.pkgs.pgrouting ];
+    extraPostgresqlPackages = [ pkgs.nixpkgs.postgresql_12.pkgs.pgrouting ];
   };
 
   # CLI shell
   cli = geonix.lib.mkDevShell {
     inherit pkgs;
-    packages = [ pkgs.geonix.gdal ];
+    extraPackages = [ pkgs.geonix.gdal ];
   };
 
 };
