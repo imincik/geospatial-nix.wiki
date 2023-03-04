@@ -63,7 +63,8 @@ Example of two shells configured in `flake.nix` file.
 will automatically start PostgreSQL 12 database with PostGIS and pgRouting
 extensions installed.
 
-2. `cli` shell is created using `mkDevShell` function contains GDAL package.
+2. `cli` shell is created using `mkDevShell` function and contains GDAL
+package.
 
 ```nix
 devShells = {
