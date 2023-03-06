@@ -84,6 +84,25 @@ git init
 nix run github:imincik/geonix#geonixcli -- init
 ```
 
+* Enter interactive development shell
+```
+nix develop
+
+[geonix] > gdalinfo --version
+
+GDAL 3.6.1, released 2022/12/14
+```
+
+* Launch Postgresql service shell
+```
+nix develop .#postgresql
+
+...
+
+15:32:31 postgres.1 | 2023-03-06 15:32:31.799 CET [372720] LOG:  database system is ready to accept connections
+
+```
+
 
 ## Create a new project from template
 
