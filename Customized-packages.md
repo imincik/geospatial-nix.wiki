@@ -76,30 +76,3 @@ nix develop
 
 * To return back to non-customized Geonix packages, just disable `overridesFile`
   parameter in `geonix.lib.getPackages` function.
-
-
-### Container images
-
-First, container images must be added to `packages` output of the `flake.nix` file.
-
-See following example of PostgreSQL image added to the `flake.nix` file.
-
-Function `utils.lib.filterPackages system` and condition
-`pkgs.nixpkgs.lib.optionals pkgs.nixpkgs.stdenv.isLinux` is used to ensure that
-images will be built only for Linux.
-
-```nix
-packages = utils.lib.filterPackages system {
-
-    # PostgreSQL/PostGIS container image
-    postgresqlImage = pkgs.nixpkgs.lib.optionals pkgs.nixpkgs.stdenv.isLinux
-
-    pkgs.geonix.geonix-postgresql-image;
-};
-```
-
-* Get customized PostgreSQL container image
-
-```
-nix build .#postgresqlImage
-```
