@@ -36,7 +36,7 @@ _To uninstall Nix, see
 
 ## Explore Geonix Flake content
 
-* Explore Flake content
+* Explore Geonix Flake content
 ```
 nix flake show github:imincik/geonix
 ```
@@ -72,6 +72,19 @@ nix profile install github:imincik/geonix#qgis-ltr
 _NOTE: QGIS is currently available only for Linux._
 
 
+## Create a new project from scratch
+
+* Initialize new Geonix project
+```
+mkdir my-project
+cd my-project
+
+git init
+
+nix run github:imincik/geonix#geonixcli -- init
+```
+
+
 ## Create a new project from template
 
 Geonix provides templates for quick and easy start of geospatial projects on top
@@ -84,12 +97,12 @@ List of templates:
   containing CLI tools, applications and PostgreSQL/PostGIS database.
   Start with this template.
 
+* [python-web-app](templates/python-web-app):
+  example Python web application.
+
 * [workspace](templates/workspace):
   general purpose geospatial workspace containing CLI tools, applications and
   PostgreSQL/PostGIS database.
-
-* [python-web-app](templates/python-web-app):
-  example Python web application.
 
 A new project can be initialized in new or already existing Git-initialized
 directory using following command:
@@ -98,14 +111,14 @@ directory using following command:
 nix flake init --accept-flake-config --template github:imincik/geonix#<TEMPLATE>
 ```
 
-* Initiate new project from `workspace` template
+* Initiate new project from `simple` template
 ```
 mkdir my-project
 cd my-project
 
 git init
 
-nix flake init --accept-flake-config --template github:imincik/geonix#workspace
+nix flake init --accept-flake-config --template github:imincik/geonix#simple
 
 nix flake lock
 git add *

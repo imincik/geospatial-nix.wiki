@@ -3,31 +3,6 @@
 For a list of Geonix maintained packages see [pkgs directory](../tree/master/pkgs/).
 
 
-# Container images
-
-* **geonix-base-image**: general purpose Nix image
-* **geonix-postgresql-image**: PostgreSQL image
-* **geonix-python-image**: Python image
-
-_NOTE: PostgreSQL and Python container images are built for development or
-demonstration purposes. They are configured with very relaxed or no
-authentication policies._
-
-Geonix (Nix) images are assembled in very unique way from packages and
-configurations built in `/nix/store` directory.
-
-### Commands
-
-* Build image from default Geonix configuration
-```
-nix build github:imincik/geonix#<IMAGE-NAME>
-```
-
-* Build image from local project
-```
-nix build .#<IMAGE-NAME>
-```
-
 # Shell environments
 
 Geonix shell environments are providing working environments for projects. They
@@ -57,17 +32,25 @@ environments or run services.
 
 #### Examples
 
-Example of two shells configured in `flake.nix` file.
+Example of two shells configured via `geonix.nix` file.
 
-1. `postgresql` shell is created using `mkPostgresqlShell` function and
+1. `default` shell is created using `mkDevShell` function and contains GDAL
+package.
+
+2. `postgresql` shell is created using `mkPostgresqlShell` function and
 will automatically start PostgreSQL 12 database with PostGIS and pgRouting
 extensions installed.
 
-2. `cli` shell is created using `mkDevShell` function and contains GDAL
-package.
-
 ```nix
-devShells = {
+# geonix.nix file
+
+shells = {
+
+  # CLI shell
+  default = geonix.lib.mkDevShell {
+    inherit pkgs;
+    extraPackages = [ pkgs.geonix.gdal ];
+  };
 
   # PostgreSQL shell
   postgresql = geonix.lib.mkPostgresqlShell {
@@ -75,12 +58,6 @@ devShells = {
     version = "postgresql_12";
     initdbArgs = [ "--locale=C" "--encoding=UTF8" ];
     extraPostgresqlPackages = [ pkgs.nixpkgs.postgresql_12.pkgs.pgrouting ];
-  };
-
-  # CLI shell
-  cli = geonix.lib.mkDevShell {
-    inherit pkgs;
-    extraPackages = [ pkgs.geonix.gdal ];
   };
 
 };
@@ -95,5 +72,58 @@ nix develop
 
 * Enter local shell environment using shell name
 ```
-nix develop .#<ENVIRONMENT-NAME>
+nix develop .#<SHELL-NAME>
 ```
+
+
+# Containers
+
+Geonix is providing set of `mkContainer` functions which can be used to build
+OCI compatible container images.
+
+### mkContainer functions
+
+* [mkPythonContainer](https://github.com/imincik/geonix/blob/master/lib/python-container.nix):
+  Create OCI compatible Python container image
+
+#### Examples
+
+Example of container image configured via `geonix.nix` file.
+
+1. `python` container image is created by `mkPythonContainer` function and
+   contains Python environment with `fiona` package and GDAL CLI.
+
+```nix
+# geonix.nix file
+
+packages = {
+
+  # Python container image
+  python = geonix.lib.mkPythonContainer {
+    inherit pkgs;
+
+    name = "python-app-base";
+
+    pythonVersion = "python3";
+    extraPythonPackages = [ pkgs.geonix.python3-fiona" ];
+    extraPackages = [ pkgs.geonix.gdal ];
+  };
+};
+```
+
+### Commands
+
+* Build container image
+```
+nix build .#<CONTATINER-NAME>
+```
+
+* Build example container image and add it to Docker
+```
+nix build .#python
+docker load < ./result
+```
+
+_NOTE: for reproducibility reasons, creation time of all container images is
+always set to one second past the UNIX Epoch which is January 1st, 1970. Don't
+be surprised if you see image created more than 50 years ago in your system._
