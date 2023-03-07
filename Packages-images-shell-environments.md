@@ -83,14 +83,20 @@ OCI compatible container images.
 
 ### mkContainer functions
 
+* [mkPostgresqlContainer](https://github.com/imincik/geonix/blob/master/lib/postgresql-container.nix):
+  Create OCI compatible PostgreSQL container image
+
 * [mkPythonContainer](https://github.com/imincik/geonix/blob/master/lib/python-container.nix):
   Create OCI compatible Python container image
 
 #### Examples
 
-Example of container image configured via `geonix.nix` file.
+Example of two containers configured via `geonix.nix` file.
 
-1. `python` container image is created by `mkPythonContainer` function and
+1. `postgresql` container image is created by `mkPostgresqlContainer` function and
+   contains `mydb` database with PostGIS extension enabled.
+
+2. `python` container image is created by `mkPythonContainer` function and
    contains Python environment with `fiona` package and GDAL CLI.
 
 ```nix
@@ -98,11 +104,19 @@ Example of container image configured via `geonix.nix` file.
 
 packages = {
 
+  # PostgreSQL container image
+  postgresql = geonix.lib.mkPostgresqlContainer {
+    inherit pkgs;
+
+    name = "postgresql";
+    initDatabase = "mydb";
+  };
+
   # Python container image
   python = geonix.lib.mkPythonContainer {
     inherit pkgs;
 
-    name = "python-app-base";
+    name = "python";
 
     pythonVersion = "python3";
     extraPythonPackages = [ pkgs.geonix.python3-fiona" ];
