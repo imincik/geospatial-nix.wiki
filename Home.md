@@ -1,4 +1,4 @@
-# A cross-platform geospatial packages distribution and working environment
+# A cross-platform geospatial packages distribution and development environment
 
 ## Key features
 
