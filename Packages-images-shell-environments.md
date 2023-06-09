@@ -55,7 +55,7 @@ shells = {
   # PostgreSQL shell
   postgresql = geonix.lib.mkPostgresqlShell {
     inherit pkgs;
-    version = "postgresql_12";
+    postgresqlVersion = "postgresql_12";
     initdbArgs = [ "--locale=C" "--encoding=UTF8" ];
     extraPostgresqlPackages = [ pkgs.nixpkgs.postgresql_12.pkgs.pgrouting ];
   };
