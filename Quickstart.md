@@ -82,6 +82,8 @@ cd my-project
 git init
 
 nix run github:imincik/geonix#geonixcli -- init
+
+git add flake.nix geonix.nix
 ```
 
 * Enter interactive development shell
